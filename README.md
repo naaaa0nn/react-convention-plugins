@@ -37,7 +37,7 @@ bash /Users/naoya-nakamoriq/Documents/Github/harness-pluginsv2/scripts/validate.
 
 develop-react-frontend が、業務の資料と backend の契約から利用者の原則に沿った画面をテストから書けるかは、root の `evals/` の下のケースで確かめる。実行は `claude plugin eval` が受け持ち、出来の採点は、作業したエージェントとは別の Claude（採点役）が、条件ごとに判定と根拠の引用を書いて受け持つ。今は、X のクローンの「フォローする相手を探す」画面（最初の一覧と、一人をフォローする操作）のケースを一つ置いている。
 
-`evals/scaffold.sh` は、ケースの `fixture/`（React 19 の SPA と、backend を呼ぶ関数と利用者IDの型）を手元だけの git repository（`out/`）に写し、依存を入れ、skill が名前で指す development-convention と testing-strategy の skill を兄弟 checkout から `harness/` へ写す。eval の実行はサンドボックスの中で外へ接続できないので、依存は scaffold が先に入れる。Storybook と E2E の仕組みは入れていないので、表示の部品の story と browser test、E2E の判断はこのケースでは確かめない。ケースには、`prompt.md`、`case.yaml`、`scaffold.sh`、読まずに判定できること（skill を使ったか、テストを走らせたか、実装のファイルを書く前にテストか型の検査が失敗したか）だけの `graders/`、固有の条件 `grading/criteria.md`、較正の資料 `grading/calibration/`（実際の成果と、既知の欠陥を埋めた写しの二本と、それぞれの `expected.md`）を置く。共通の条件は `evals/criteria/react-screen.md`、採点役への指示は `evals/criteria/brief.md` にある。
+`evals/scaffold.sh` は、ケースの `fixture/`（React 19 の SPA と、backend を呼ぶ関数と利用者IDの型）を手元だけの git repository（`out/`）に写し、依存を入れる。`evals/` は git の外にある。手元の `scaffold.sh` は、兄弟 checkout からほかの plugin の skill も `harness/` へ写すが、今の skill はほかの plugin の skill を名前で指さないので、写したファイルは使われない。eval の実行はサンドボックスの中で外へ接続できないので、依存は scaffold が先に入れる。Storybook と E2E の仕組みは入れていないので、表示の部品の story と browser test、E2E の判断はこのケースでは確かめない。ケースには、`prompt.md`、`case.yaml`、`scaffold.sh`、読まずに判定できること（skill を使ったか、テストを走らせたか、実装のファイルを書く前にテストか型の検査が失敗したか）だけの `graders/`、固有の条件 `grading/criteria.md`、較正の資料 `grading/calibration/`（実際の成果と、既知の欠陥を埋めた写しの二本と、それぞれの `expected.md`）を置く。共通の条件は `evals/criteria/react-screen.md`、採点役への指示は `evals/criteria/brief.md` にある。
 
 ```bash
 claude plugin eval . --case x-clone-find-users-to-follow \
